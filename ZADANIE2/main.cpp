@@ -1,32 +1,27 @@
-#include <map>
-#include <string>
-#include <cctype>
 #include <iostream>
-#include <algorithm>   
+#include <vector>
+#include <algorithm>
+#include <string>
 
-struct DowolneLitery {
-	// operator funkcyjny: argumenty dwa stringi
-	// zwraca bool niezależnie od wielkości liter
-	
+struct Student {
+    std::string imie;
+    int ocena;     // 2..5
 };
 
-
-
-
 int main() {
-    // zdefiniuj mape o nazwie scores: string, int
-    // oraz używającą do sortowania predykat DowolneLitery 
-    // niech mapa ma klucze: "Adam", "bogdan", "aron", "Zbigniew", "zdzislawa"
-    // i różne wartości w zakresie 0-20, mniejsze lub większe od 10
+    std::vector<Student> grupa = {
+        {"Ala", 4}, {"Bartek", 3}, {"Celina", 5},
+        {"Damian", 2}, {"Ewa", 4}, {"Filip", 5}
+    };
 
-    // trafia w istniejący klucz "Adam"
-    scores["ADAM"] += 3;   
+    // 1: posortuj 'grupa' MALEJĄCO po ocenie (std::sort + lambda-komparator)
 
-    // usuwamy graczy z wynikiem < 10
-    std::erase_if(scores,
-        [](const auto& entry) { return entry.second < 10; });
+    // 2: policz studentów z oceną >= 4 (std::count_if + lambda-predykat)
+    int zdolnych = /* tutaj kod */;
 
-    for (const auto& [name, score] : scores)
-        std::cout << name << " => " << score << '\n';
+    // 3: znajdź pierwszego studenta z oceną == 2 (std::find_if),
+    //         wypisz jego imię lub "brak", jeśli nie znaleziono
+
+    for (const auto& s : grupa) std::cout << s.imie << ": " << s.ocena << "\n";
+    std::cout << "Z oceną >= 4: " << zdolnych << "\n";
 }
-

@@ -1,3 +1,3 @@
-# imię i nazwisko
+# Imię i nazwisko:
 
-# Laboratorium 13
+# Laboratorium 12
